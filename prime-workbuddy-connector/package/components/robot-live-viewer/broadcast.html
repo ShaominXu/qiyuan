@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>机器人直播画面</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#070a10;color:#eaf0f7;font-family:"Microsoft YaHei",sans-serif}
+img{width:100%;height:100%;object-fit:contain;display:none}
+#offline{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#070a10;text-align:center;padding:32px}
+#offline[hidden]{display:none}strong{font-size:32px;font-weight:500}p{font-size:18px;color:#92a2ba;margin:0}
+</style>
+</head>
+<body><img id="camera" alt="机器人摄像头实时画面"><div id="offline"><strong>正在连接机器人画面</strong><p>请稍候</p></div><script src="/broadcast.js"></script></body>
+</html>

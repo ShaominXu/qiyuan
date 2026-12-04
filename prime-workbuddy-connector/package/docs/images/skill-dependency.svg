@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="730" viewBox="0 0 1120 730" role="img" aria-labelledby="title desc">
+<title id="title">skill 依赖选择与调用链</title><desc id="desc">根据自己的业务代码是否导入 Prime CLI API 选择弱依赖或强依赖。两条路线都使用同一工具层，强依赖不会绕过设备保护。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53657d"/></marker></defs>
+<style>
+text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17283e; }
+.title { font-size: 30px; font-weight: 700; }
+.subtitle { font-size: 16px; fill: #52677e; }
+.label { font-size: 19px; font-weight: 650; }
+.body { font-size: 16px; }
+.small { font-size: 14px; fill: #52677e; }
+.tag { font-size: 14px; font-weight: 650; fill: #2860a2; }
+.line { fill: none; stroke: #53657d; stroke-width: 2; marker-end: url(#arrow); }
+</style><rect width="1120" height="730" rx="20" fill="#f6f8fc"/>
+<text x="40" y="52" class="title" text-anchor="start">开发 skill · 根据实现选择依赖</text>
+<text x="40" y="82" class="subtitle" text-anchor="start">是否由自己的业务代码导入 Prime CLI API？</text>
+<rect x="350" y="114" width="420" height="62" rx="14" fill="#17283e" stroke="#17283e"/>
+<text x="560" y="152" text-anchor="middle" style="fill:#fff;font-size:20px;font-weight:650">执行入口由谁负责？</text>
+<path d="M 450 176 V 204 H 160 V 236" class="line"/>
+<path d="M 670 176 V 204 H 960 V 236" class="line"/>
+<text x="290" y="225" class="tag" text-anchor="middle">agent 直接执行 CLI</text>
+<text x="830" y="225" class="tag" text-anchor="middle">业务代码调用模块函数</text>
+<rect x="40" y="238" width="500" height="116" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="62" y="272" class="label" text-anchor="start">弱依赖 · 编写任务说明</text>
+<text x="62" y="301" class="body" text-anchor="start">SKILL.md + references</text>
+<text x="62" y="326" class="body" text-anchor="start">教 agent 选工具、传参数、理解回执</text>
+<rect x="580" y="238" width="500" height="116" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="602" y="272" class="label" text-anchor="start">强依赖 · 构建 Node.js 业务</text>
+<text x="602" y="301" class="body" text-anchor="start">npm 安装 .tgz，固定版本与 lockfile</text>
+<text x="602" y="326" class="body" text-anchor="start">业务负责状态、判断、调度与恢复</text>
+<path d="M 290 354 V 389" class="line"/>
+<path d="M 830 354 V 389" class="line"/>
+<rect x="40" y="391" width="500" height="90" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="425" class="label" text-anchor="start">agent → prime-cli 命令</text>
+<text x="62" y="454" class="body" text-anchor="start">qiyuan_* / --args-file / batch</text>
+<rect x="580" y="391" width="500" height="90" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="602" y="425" class="label" text-anchor="start">skill → 业务入口 → 公共 API</text>
+<text x="602" y="454" class="body" text-anchor="start">createClient / 同名工具函数 / close</text>
+<path d="M 290 481 V 514" class="line"/>
+<path d="M 830 481 V 514" class="line"/>
+<rect x="40" y="516" width="500" height="90" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="550" class="label" text-anchor="start">示例：介绍、挥手、截图、问答</text>
+<text x="62" y="579" class="body" text-anchor="start">直接组合 CLI 已有能力</text>
+<rect x="580" y="516" width="500" height="90" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="602" y="550" class="label" text-anchor="start">示例：闯关进度、多设备导览、面板</text>
+<text x="602" y="579" class="body" text-anchor="start">业务程序持有客户端与结构化结果</text>
+<path d="M 290 606 V 632 H 560 V 654" class="line"/>
+<path d="M 830 606 V 632 H 560" fill="none" stroke="#53657d" stroke-width="2"/>
+<rect x="40" y="656" width="1040" height="46" rx="14" fill="#e9eff7" stroke="#c6d4e5"/>
+<text x="560" y="685" class="body" text-anchor="middle">两条路线共用工具校验、认证与 SSH 会话；能力范围由当前 CLI 决定。</text>
+</svg>

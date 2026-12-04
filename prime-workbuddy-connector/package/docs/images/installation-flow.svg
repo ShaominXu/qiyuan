@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="670" viewBox="0 0 1120 670" role="img" aria-labelledby="title desc">
+<title id="title">用户安装与连接流程</title><desc id="desc">获取可信安装包后分别安装 CLI 和 skill；配置及认证成功再建立常驻会话和只读检查。仅安装或升级时无需连接机器人。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53657d"/></marker></defs>
+<style>
+text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17283e; }
+.title { font-size: 30px; font-weight: 700; }
+.subtitle { font-size: 16px; fill: #52677e; }
+.label { font-size: 19px; font-weight: 650; }
+.body { font-size: 16px; }
+.small { font-size: 14px; fill: #52677e; }
+.tag { font-size: 14px; font-weight: 650; fill: #2860a2; }
+.line { fill: none; stroke: #53657d; stroke-width: 2; marker-end: url(#arrow); }
+</style><rect width="1120" height="670" rx="20" fill="#f6f8fc"/>
+<text x="40" y="52" class="title" text-anchor="start">安装与连接 · 三步独立完成</text>
+<text x="40" y="82" class="subtitle" text-anchor="start">CLI 安装、skill 导入、设备配置各自维护；Q1 / T1 使用各自配置文件</text>
+<rect x="40" y="120" width="280" height="116" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="62" y="154" class="label" text-anchor="start">01  获取可信文件</text>
+<text x="62" y="183" class="body" text-anchor="start">GitLab Release / 连接器 ZIP</text>
+<text x="62" y="208" class="body" text-anchor="start">.tgz + skill.zip + PDF</text>
+<rect x="380" y="120" width="320" height="116" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="402" y="154" class="label" text-anchor="start">02  安装与加载</text>
+<text x="402" y="183" class="body" text-anchor="start">npm 安装 .tgz</text>
+<text x="402" y="208" class="body" text-anchor="start">宿主导入完整 skill.zip</text>
+<rect x="760" y="120" width="320" height="116" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="782" y="154" class="label" text-anchor="start">03  配置目标设备</text>
+<text x="782" y="183" class="body" text-anchor="start">setup --model q1 或 t1</text>
+<text x="782" y="208" class="body" text-anchor="start">IPv4 / SN / 本机私钥路径</text>
+<path d="M 320 178 H 380" class="line"/>
+<path d="M 700 178 H 760" class="line"/>
+<path d="M 920 236 V 284" class="line"/>
+<rect x="760" y="286" width="320" height="126" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="782" y="320" class="label" text-anchor="start">准备 Python 并自动认证</text>
+<text x="782" y="349" class="body" text-anchor="start">uv 管理固定版本与依赖</text>
+<text x="782" y="374" class="body" text-anchor="start">核对 SSH 指纹、型号与 SN</text>
+<text x="782" y="399" class="body" text-anchor="start">加密私钥：本机交互 auth</text>
+<path d="M 760 350 H 700" class="line"/>
+<rect x="380" y="286" width="320" height="126" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="402" y="320" class="label" text-anchor="start">建立常驻 SSH 会话</text>
+<text x="402" y="349" class="body" text-anchor="start">session start → state=READY</text>
+<text x="402" y="374" class="body" text-anchor="start">同一型号、同一配置文件</text>
+<text x="402" y="399" class="body" text-anchor="start">Agent / ROS 仍按需初始化</text>
+<path d="M 380 350 H 320" class="line"/>
+<rect x="40" y="286" width="280" height="126" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="320" class="label" text-anchor="start">只读连接检查</text>
+<text x="62" y="349" class="body" text-anchor="start">check 核对目标身份</text>
+<text x="62" y="374" class="body" text-anchor="start">显示固件与设备信息</text>
+<text x="62" y="399" class="body" text-anchor="start">不代表所有功能已验证</text>
+<path d="M 180 412 V 460" class="line"/>
+<rect x="40" y="462" width="1040" height="112" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="62" y="496" class="label" text-anchor="start">开始使用 · 普通调用自动复用会话</text>
+<text x="62" y="525" class="body" text-anchor="start">WorkBuddy 用户提出任务，或终端直接调用 qiyuan_* 工具</text>
+<text x="62" y="550" class="body" text-anchor="start">读取退出码与业务回执；受理不等于实体完成；结果未知时保留 request_id 查询</text>
+<text x="40" y="622" class="small" text-anchor="start">仅安装 / 升级：完成第 02 步即可。升级 CLI 与 skill 分开进行，重新加载已更新的技能。</text>
+<text x="40" y="647" class="small" text-anchor="start">环境：Node.js 22+ · macOS 14+ arm64/x64 或 Windows x64 · 首次 setup 需要网络。</text>
+</svg>

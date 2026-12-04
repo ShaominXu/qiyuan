@@ -1,0 +1,7 @@
+{
+  "model": "{{model}}",
+  "settings": "{{settings_path}}",
+  "input": {
+    "text": "{{speech_text}}"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "face.onnx": {
+    "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "bytes": 232589,
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "face.LICENSE": {
+    "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/main/models/face_detection_yunet/LICENSE",
+    "bytes": 1085,
+    "sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958"
+  },
+  "age.caffemodel": {
+    "url": "https://raw.githubusercontent.com/GilLevi/AgeGenderDeepLearning/master/models/age_net.caffemodel",
+    "bytes": 45661480,
+    "sha256": "6dde5d07df5ca1d66ff39e525693f05ccfb9d2c437e188fdd1a10d42e57fabd6"
+  },
+  "age.prototxt": {
+    "url": "https://raw.githubusercontent.com/GilLevi/AgeGenderDeepLearning/master/age_net_definitions/deploy.prototxt",
+    "bytes": 2308,
+    "sha256": "f58b73e2e20766f54c583cb1a9404f45dab8901773da6864d94b63212ed37ca0"
+  },
+  "age.mean": {
+    "url": "https://raw.githubusercontent.com/GilLevi/AgeGenderDeepLearning/master/models/mean.binaryproto",
+    "bytes": 786446,
+    "sha256": "5b0547348e99b95f39bdc1dc2cf2053f406773ebf5b493ad660d649c2e1e825b"
+  }
+}

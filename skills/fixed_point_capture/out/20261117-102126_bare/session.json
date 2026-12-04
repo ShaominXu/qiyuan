@@ -1,0 +1,31 @@
+{
+  "schema": "fixed_point_capture/session@1",
+  "state": "completed",
+  "started_epoch": 1794882086.6204474,
+  "started_local": "2026-11-17T10:21:26",
+  "params": {
+    "skill": "fixed_point_capture",
+    "version": "0.3.0",
+    "camera": "head_stereo_left",
+    "default_interval_s": 10.0,
+    "rotate": "auto",
+    "timeout_ms": 1000,
+    "min_battery": 20,
+    "delay_s": 0.0,
+    "voice": false,
+    "sim": true
+  },
+  "frames_dir": "frames",
+  "shots": "shots.jsonl",
+  "summary": {
+    "stop_reason": "completed",
+    "commands": 0,
+    "frames_ok": 1,
+    "frames_failed": 0,
+    "planned": 1,
+    "drift_avg_ms": 94.7,
+    "latency_avg_ms": 229.5,
+    "bytes": 21374,
+    "elapsed_s": 0.1
+  }
+}

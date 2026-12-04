@@ -1,0 +1,2 @@
+seq,plan_epoch,shot_epoch,drift_ms,latency_ms,path,bytes,ok,form,flip,width,height,exposure,gain,battery
+1,1794882086.619448,1794882086.7140985,94.6505069732666,229.53310593326495,.\out\20261117-102126_bare\frames\00001_1794882086714.jpg,21374,True,quadruped,none,1280,720,157,12,78

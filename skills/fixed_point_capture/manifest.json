@@ -1,0 +1,63 @@
+{
+  "schema": "primehub.skill/1",
+  "id": "fixed_point_capture",
+  "name": "定点拍摄",
+  "version": "0.3.0",
+  "summary": "说「拍三张」就拍三张。快门那一下 LED 会闪，拍完告诉你拍好了几张。也能当三脚架拍一下午的花开日落。",
+  "description": "默认只拍一张；带语音模式时先听指令，从这句话里读出张数、间隔、时长（例如「拍三张」「每隔五秒拍一张」「连拍」「拍十分钟」），再按计划抓拍。反馈三通道：确认语念回理解结果（发现自己听错可以立刻喊停）、待命时屏幕进聆听态、每次快门 LED 白闪一下当作机械快门声、收尾播报张数并换表情。一次运行的照片都落在同一个会话目录，shots.jsonl 每行记录触发它的那句指令、真实拍摄时刻、曝光、增益、电量和形态。双足形态下自动纠正左目画面的上下颠倒（无损写入 EXIF Orientation）。全程只读形态、只抓帧，不下发任何运动指令。支持电量下限、单会话体积上限、SIGTERM 优雅收尾。",
+  "author": "qiyuan_workshop",
+  "license": "MIT",
+  "entry": "main:run",
+  "runtime": "python3",
+  "robot_models": ["T1", "T1 Pro"],
+  "categories": ["影像记录"],
+  "tags": ["影像记录", "拍照", "语音", "延时摄影", "定时抓拍", "拍摄"],
+  "atomic_capabilities": [
+    {
+      "id": "prime.tts.speak",
+      "use": "确认语（「好，3 张」）与结果播报（「拍好了，3 张」）",
+      "required": false
+    },
+    {
+      "id": "prime.motion.emotion",
+      "use": "表情：聆听态 250 / 自信 240 / 中等喜悦 18 / 困惑 130（ID 取自《接口说明》T1 Emotion 枚举表）",
+      "required": false
+    },
+    {
+      "id": "prime.led.control",
+      "use": "快门闪光：LED_WHITE_ON(17) 亮起 → 抓帧 → LED_ALL_OFF(0)",
+      "required": false
+    }
+  ],
+  "ros2_extras": {
+    "_note": "以下接口不在平台的 9 项原子能力词表内，通过原始 ROS2 服务/话题访问；PrimeConsole 的自动扫描不会列出它们。",
+    "services": [
+      "/aima/hal/camera/CaptureJpegImage",
+      "/aimdk_5Fmsgs/srv/GetMcAction"
+    ],
+    "topics": [
+      "/aima/hal/bms/state",
+      "/aima/agent/asr_result"
+    ]
+  },
+  "permissions": {
+    "filesystem_write": ["/robot/userdata/sd/fixed_point_capture"],
+    "network": false,
+    "motion_control": false
+  },
+  "default_config": {
+    "count": 1,
+    "voice": false,
+    "interval_s": 10.0,
+    "camera": "head_stereo_left",
+    "rotate": "auto",
+    "flash_ms": 100,
+    "min_battery": 20,
+    "max_total_mb": 2048
+  },
+  "hard_limits": {
+    "min_interval_s": 1.0,
+    "max_count": 50,
+    "reason": "CaptureJpegImage 为触发式服务，全链路 100~500ms，>1fps 会响应超时；连续画面请走 RTSP"
+  }
+}

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+console/.runtime/
+.DS_Store
+robot_key/
+.claude/
+.workbuddy/
+.vscode/
+
+# Build artifacts / bundled binaries
+prime-workbuddy-connector/prime-cli-2.1.17.tgz
+prime-workbuddy-connector/package/bootstrap/uv/macos-arm64/uv
+prime-workbuddy-connector/package/bootstrap/uv/macos-x64/uv
+prime-workbuddy-connector/package/bootstrap/uv/windows-x64/uv.exe

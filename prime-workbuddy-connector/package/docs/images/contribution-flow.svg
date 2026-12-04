@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="630" viewBox="0 0 1120 630" role="img" aria-labelledby="title desc">
+<title id="title">开发合并与发布流程</title><desc id="desc">从 main 创建功能分支，本地验证后发起 Merge Request，检查关联的 test pipeline 并在最新提交测试与评审通过后合并。合并后检查 main 流水线，标签流水线只打包和发布。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53657d"/></marker></defs>
+<style>
+text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17283e; }
+.title { font-size: 30px; font-weight: 700; }
+.subtitle { font-size: 16px; fill: #52677e; }
+.label { font-size: 19px; font-weight: 650; }
+.body { font-size: 16px; }
+.small { font-size: 14px; fill: #52677e; }
+.tag { font-size: 14px; font-weight: 650; fill: #2860a2; }
+.line { fill: none; stroke: #53657d; stroke-width: 2; marker-end: url(#arrow); }
+</style><rect width="1120" height="630" rx="20" fill="#f6f8fc"/>
+<text x="40" y="52" class="title" text-anchor="start">开发、合并与发布 · 当前流程</text>
+<text x="40" y="82" class="subtitle" text-anchor="start">合并前检查 MR test pipeline，合并后检查 main 流水线</text>
+<rect x="40" y="120" width="300" height="100" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="62" y="154" class="label" text-anchor="start">功能分支</text>
+<text x="62" y="183" class="body" text-anchor="start">最新 main → feature/&lt;主题&gt;</text>
+<rect x="410" y="120" width="300" height="100" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="432" y="154" class="label" text-anchor="start">开发与本地检查</text>
+<text x="432" y="183" class="body" text-anchor="start">聚焦提交 / 相关验证 / 审阅 diff</text>
+<rect x="780" y="120" width="300" height="100" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="802" y="154" class="label" text-anchor="start">推送与 Merge Request</text>
+<text x="802" y="183" class="body" text-anchor="start">目标 main / 触发 test pipeline</text>
+<path d="M 340 170 H 410" class="line"/>
+<path d="M 710 170 H 780" class="line"/>
+<rect x="40" y="254" width="1040" height="58" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="560" y="288" class="body" text-anchor="middle">合并前：确认 MR 测试覆盖最新提交并通过，检查测试报告与评审结果。</text>
+<path d="M 1080 170 H 1100 V 395 H 1080" class="line"/>
+<rect x="780" y="340" width="300" height="110" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="802" y="374" class="label" text-anchor="start">评审后合并到 main</text>
+<text x="802" y="403" class="body" text-anchor="start">main push 触发两套测试</text>
+<text x="802" y="428" class="body" text-anchor="start">确认流水线通过再发标签</text>
+<path d="M 780 395 H 710" class="line"/>
+<rect x="410" y="340" width="300" height="110" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="432" y="374" class="label" text-anchor="start">版本与标签一致</text>
+<text x="432" y="403" class="body" text-anchor="start">版本先在分支更新并合并</text>
+<text x="432" y="428" class="body" text-anchor="start">标签必须等于 v + 包版本</text>
+<path d="M 410 395 H 340" class="line"/>
+<rect x="40" y="340" width="300" height="110" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="62" y="374" class="label" text-anchor="start">标签流水线发布</text>
+<text x="62" y="403" class="body" text-anchor="start">npm pack → ZIP → Release</text>
+<text x="62" y="428" class="body" text-anchor="start">标签阶段不运行测试</text>
+<rect x="40" y="490" width="1040" height="94" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="522" class="label" text-anchor="start">长期制品：GitLab Generic Package Registry</text>
+<text x="62" y="552" class="body" text-anchor="start">.tgz + 连接器 ZIP（CLI / skill.zip / PDF）；JUnit 与临时构建产物保留一周。</text>
+<text x="40" y="613" class="small" text-anchor="start">提交类型建议：feat / fix / docs / refactor / test / ci / chore；格式与合并方式不是仓库已配置的强制门禁。</text>
+</svg>

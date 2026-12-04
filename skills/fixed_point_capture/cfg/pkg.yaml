@@ -1,0 +1,15 @@
+# PrimeConsole 从本文件读取技能身份，字段名必须与它一致（这些是从 app.asar 里核对出来的）：
+#   package_name / version / description / author / robot_model
+# 缺 package_name → 部署按钮没反应、skillid 显示 unknown
+# 缺 version      → 界面上版本显示 0.0.0
+# 缺 robot_model  → 机型显示 "?"，动作引用无法校验
+package_name: fixed_point_capture
+version: 0.3.0
+description: 说几张就拍几张的定点拍摄，快门 LED 会闪
+author: qiyuan_workshop
+robot_model: t1
+
+# 以下为本地/自启脚本用的补充信息，PrimeConsole 不读
+display_name: 定点拍摄
+entry: main:run
+runtime: python3

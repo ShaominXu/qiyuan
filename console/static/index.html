@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>启元 · 机器人控制台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="启元控制台首页"><span class="brand-icon">启</span><span>启元<span class="brand-small">ROBOTICS</span></span></a>
+    <div class="workspace-label">工作空间 <span>LOCAL</span></div>
+    <nav aria-label="主导航">
+      <button class="nav-item active" id="navOverview"><span>◫</span> 控制总览 <i>01</i></button>
+      <button class="nav-item" id="navLogs"><span>≡</span> 运行日志 <i id="logCount">0</i></button>
+      <button class="nav-item" id="navConnection"><span>⌁</span> 设备连接</button>
+    </nav>
+    <div class="sidebar-note"><div class="mini-orbit">◎</div><h3>让想法，动起来。</h3><p>从每一个精准的动作，<br>探索机器人的可能。</p><span class="note-line"></span><small>PRIMEBOT · T1</small></div>
+    <div class="sidebar-bottom"><span class="avatar">Q</span><div>本地工作站<small>仅限本机访问</small></div><span class="lock-icon">⌑</span></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb">工作空间 <span>/</span> <strong>控制总览</strong></div><div class="top-right"><span class="local-pill"><i></i> 本地控制</span><span id="clock">--:--:--</span><button id="quickStop" class="quick-stop" disabled title="停止转向，取消后续步骤；不替代硬件急停">■ 停止移动</button></div></header>
+    <section class="heading"><div><div class="eyebrow">ROBOT CONTROL CENTER</div><h1>机器人控制台<span class="title-dot">.</span></h1><p>连接、感知、行动。你的机器人，由你掌控。</p></div><button class="button connect-button" id="connectButton"><span>⌁</span> 连接设备 <span>↗</span></button></section>
+    <section class="stats" aria-label="机器人实时状态">
+      <article class="stat"><div class="stat-label">连接状态 <span class="stat-symbol">⌁</span></div><div class="stat-value"><i id="statusDot" class="status-dot"></i><span id="connectionStatus">未连接</span></div><div class="stat-foot" id="connectionDetail">等待建立 SSH 连接</div></article>
+      <article class="stat"><div class="stat-label">当前形态 <span class="stat-symbol">♧</span></div><div class="stat-value" id="modeName">等待反馈<span class="unit">—</span></div><div class="stat-foot" id="modeDetail">以机载状态为准</div></article>
+      <article class="stat"><div class="stat-label">机身朝向 <span class="stat-symbol">↗</span></div><div class="stat-value"><span id="yaw">—</span><span class="unit">°</span></div><div class="stat-foot" id="yawDetail">里程计 / 等待反馈</div></article>
+      <article class="stat"><div class="stat-label">控制状态 <span class="stat-symbol">◉</span></div><div class="stat-value" id="controlStatus">未启用</div><div class="stat-foot" id="controlDetail">查看状态无需启用控制</div></article>
+    </section>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="panel camera-panel" aria-label="摄像头监控">
+      <div class="panel-top"><div><span class="section-index">CAM</span><h2>摄像头监控</h2><span id="cameraBadge" class="badge neutral">等待连接</span></div><div class="camera-controls"><select id="cameraSelect" aria-label="选择摄像头"><option value="head_stereo_left">头部左摄像头</option><option value="head_stereo_right">头部右摄像头</option></select><button id="cameraRotate" class="text-button" aria-pressed="false">旋转 180°</button><button id="cameraToggle" class="text-button">暂停画面</button></div></div>
+      <div class="camera-viewport"><img id="cameraImage" alt="机器人头部摄像头实时画面" hidden><div id="cameraOverlay" class="camera-overlay"><span>◉</span><p id="cameraMessage">正在连接视频流…</p><button id="cameraRetry" class="button">重新连接画面</button></div><span class="camera-source">HEAD CAMERA · RTSP</span><span id="cameraTime" class="camera-time"></span></div>
+      <div class="camera-foot">仅实时预览，不录制、不保存。画面方向不正时可旋转；取流与运动控制独立。</div>
+    </section>
+    <section class="control-grid">
+      <article class="scene-panel panel">
+        <div class="panel-top"><div><span class="section-index">01</span><h2>设备概览</h2></div><span id="sceneBadge" class="badge">等待连接</span></div>
+        <div class="scene">
+          <div class="scene-label"><strong>PRIMEBOT T1</strong><span>双形态智能机器人</span></div>
+          <div class="scene-corner">机体示意<span>非实时影像</span></div>
+          <svg class="robot-scene" viewBox="0 0 600 470" role="img" aria-label="启元 T1 机器人示意图">
+            <defs>
+              <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fafbfa"/><stop offset=".52" stop-color="#dce1df"/><stop offset="1" stop-color="#adb6b4"/></linearGradient>
+              <linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#414b4b"/><stop offset="1" stop-color="#192222"/></linearGradient>
+              <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#263b40"/><stop offset="1" stop-color="#0e1c21"/></linearGradient>
+              <filter id="shadow"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+            <ellipse cx="300" cy="418" rx="105" ry="14" fill="#bec7bf" opacity=".4" filter="url(#shadow)"/>
+            <ellipse cx="300" cy="418" rx="166" ry="33" fill="none" stroke="#d3dbd2" stroke-dasharray="4 6"/>
+            <ellipse cx="300" cy="418" rx="128" ry="24" fill="none" stroke="#c3cfc0"/>
+            <path d="M140 420h-16m352 0h-16M300 452v8" stroke="#bcc7ba"/>
+            <g id="robotArtwork">
+              <g stroke="#66716e" stroke-width="1.4" stroke-linejoin="round">
+                <path d="M267 263l-14 60 8 19 27-7 9-61z" fill="url(#dark)"/><path d="M309 274l5 59 28 8 7-19-10-59z" fill="url(#dark)"/>
+                <path d="M257 324l7 59 19 4 8-53-13-13z" fill="url(#shell)"/><path d="M313 335l6 52 21-3 7-58-18-6z" fill="url(#shell)"/>
+                <path d="M263 380l-17 22-6 10 49 1 1-17-8-14z" fill="url(#dark)"/><path d="M319 382l-5 18 2 13 49-1-9-12-17-19z" fill="url(#dark)"/>
+                <path d="M248 401l38 1m34 0h36" stroke="#91a29b"/>
+                <path d="M253 243l12 33 25 6h22l28-8 12-31z" fill="url(#dark)"/>
+                <path d="M266 249l7 17h56l9-17" fill="#c1cbc6"/>
+                <path d="M253 149l-23 6-8 31 18 12 20-18z" fill="url(#shell)"/><path d="M347 149l23 6 8 31-18 12-20-18z" fill="url(#shell)"/>
+                <circle cx="236" cy="178" r="13" fill="url(#dark)"/><circle cx="364" cy="178" r="13" fill="url(#dark)"/>
+                <path d="M224 185l-9 49 16 11 15-52z" fill="url(#shell)"/><path d="M354 194l15 51 16-11-9-49z" fill="url(#shell)"/>
+                <circle cx="225" cy="240" r="11" fill="url(#dark)"/><circle cx="375" cy="240" r="11" fill="url(#dark)"/>
+                <path d="M216 246l-3 40 16 4 8-38z" fill="url(#shell)"/><path d="M363 252l8 38 16-4-3-40z" fill="url(#shell)"/>
+                <path d="M212 284l-3 20 9 9 13-6-1-20z" fill="url(#dark)"/><path d="M370 287l-1 20 13 6 9-9-3-20z" fill="url(#dark)"/>
+                <path d="M259 142l-10 17 7 74 20 20h48l20-20 7-74-10-17z" fill="url(#shell)"/>
+                <path d="M259 157l9 32 32 9 32-9 10-32" fill="url(#dark)"/>
+                <path d="M271 203l8 29h42l8-29" fill="#d4ddda" stroke="#b4bfba"/>
+                <path d="M286 132v17l14 8 14-8v-17" fill="url(#dark)"/>
+                <path d="M271 80l-10 18 4 31 17 14h36l17-14 4-31-10-18z" fill="url(#shell)"/>
+                <path d="M270 99l4 23 18 8h16l18-8 4-23-11-8h-38z" fill="url(#visor)"/>
+              </g>
+              <path d="M280 109h12m16 0h12" stroke="#c0f078" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="300" cy="173" r="4" fill="#bce47b"/><path d="M288 218h24" stroke="#8e9f97" stroke-width="2"/>
+              <path d="M271 336l5 35m52-35-2 35" stroke="#f6faf7" stroke-width="3"/>
+            </g>
+            <g fill="none" stroke="#9aa99c" stroke-width="1"><path d="M335 111h66l16-18"/><circle cx="335" cy="111" r="3" fill="#b8d883"/><path d="M238 238h-63l-20 19"/><circle cx="238" cy="238" r="3" fill="#b8d883"/></g>
+            <g fill="#7c8b80" font-size="10" font-family="monospace"><text x="420" y="93">PERCEPTION</text><text x="82" y="270">MOTION SYSTEM</text></g>
+          </svg>
+          <div class="axis"><span>↑ Z</span><span>↗ Y &nbsp; → X</span></div>
+          <div class="scene-mode"><span class="live-pulse"></span><span id="sceneMode">等待机载状态</span></div>
+        </div>
+        <div class="device-footer"><div><span class="device-icon">⌘</span><div><strong id="deviceHost">192.168.1.7</strong><span>SSH · ROS 2 Humble</span></div></div><span class="hardware-tag">T1 / ARM64</span></div>
+      </article>
+      <div class="right-panels">
+        <article class="panel pose-panel"><div class="panel-top"><div><span class="section-index">02</span><h2>姿态控制</h2></div><span class="subtle">单次执行</span></div><p class="panel-description">选择目标形态，自动完成必要的姿态过渡。</p>
+          <div class="pose-buttons"><button id="quadruped" class="pose-button" disabled><svg viewBox="0 0 72 45" aria-hidden="true"><path d="M18 16h34l6 7-3 16m-4-18-5 17M20 20l-5 18m11-17 3 17M52 16l8-5 6 8-9 6"/></svg><strong>四足站立</strong><span>稳定撑起 <i>↗</i></span></button><button id="biped" class="pose-button" disabled><svg viewBox="0 0 72 45" aria-hidden="true"><path d="M31 5h10v8H31zM29 17h14v13H29zM26 18l-5 13m25-13 5 13M32 31l-4 11m12-11 4 11"/></svg><strong>双足起立</strong><span>直立形态 <i>↗</i></span></button></div>
+          <div class="inline-tip"><span>↳</span> 状态未就绪时，动作会自动锁定。</div>
+        </article>
+        <article class="panel turn-panel"><div class="panel-top"><div><span class="section-index">03</span><h2>原地转向</h2></div><span class="badge neutral">按住转向</span></div>
+          <p class="panel-description">按住左转或右转，松开即发送停止请求。</p>
+          <div class="hold-turn-buttons"><button id="left" class="drive-button" disabled><span>↶</span><strong>左转</strong><kbd>A</kbd><small>按住转动</small></button><button id="right" class="drive-button" disabled><span>↷</span><strong>右转</strong><kbd>D</kbd><small>按住转动</small></button></div>
+          <div class="hold-turn-readout"><span>本次已转 <strong id="angleProgress">0°</strong></span><span>0.30 rad/s</span></div>
+          <div class="turn-foot">仅双足模式 · 单次最多 3 秒 · 松开后可再次按住</div>
+        </article>
+      </div>
+    </section>
+    <section class="panel drive-panel" aria-label="前进后退控制">
+      <div class="drive-copy"><div class="eyebrow">HOLD TO MOVE</div><h2>前进 / 后退</h2><p>双足模式 · 0.25 m/s · 单次最多 3 秒或约 0.75 米</p><small>按住移动，松开停止。无自动避障，请观察行进方向。</small></div>
+      <div class="drive-buttons"><button id="forward" class="drive-button" disabled><span>↑</span><strong>前进</strong><kbd>W</kbd><small>按住移动</small></button><button id="backward" class="drive-button" disabled><span>↓</span><strong>后退</strong><kbd>S</kbd><small>按住移动</small></button></div>
+      <div id="driveStatus" class="drive-status" role="status">等待启用控制</div>
+    </section>
+    <section class="safety-bar"><div class="arm-area"><label class="switch"><input id="arm" type="checkbox" aria-label="启用机器人控制"><span></span></label><div><strong>启用控制</strong><p id="armHint">我已确认周围安全，并可随时操作现场急停</p></div></div><div class="stop-area"><span>空格键可停止移动<br><small>不替代硬件急停，不强制打断姿态过渡</small></span><button id="stop" class="stop-button" disabled><span>■</span> 停止移动 <kbd>SPACE</kbd></button></div></section>
+    <section class="panel activity-panel" id="activity"><div class="panel-top"><div><span class="section-index">04</span><h2>运行日志</h2><span class="subtle">实时记录每一次动作</span></div><button class="text-button" id="exportLogs">导出日志 ↓</button></div><div id="logs" class="logs"><div class="empty-log"><span>◷</span> 等待设备连接，运行事件将在这里显示。</div></div></section>
+    <footer>启元机器人控制台 <span>LOCAL WORKSPACE / V1.0</span><span>状态来自机载 ROS 2 · 页面失联自动停止移动</span></footer>
+  </main>
+  <dialog id="connectionDialog"><form id="connectionForm"><div class="dialog-title"><div><div class="eyebrow">DEVICE CONNECTION</div><h2>连接你的机器人</h2></div><button type="button" id="closeDialog" class="icon-button" aria-label="关闭">×</button></div><p>通过本机 SSH 接入机器人。密码仅用于本次连接，不会保存。</p><label for="host">机器人 IP</label><input id="host" value="192.168.1.7" required autocomplete="off"><label for="username">SSH 账号</label><input id="username" value="run" required autocomplete="username"><label for="password">密码</label><input id="password" type="password" autocomplete="current-password" placeholder="输入 SSH 密码；留空使用本机密钥"><p class="dialog-note">已固定此机器人的 SSH 主机公钥。主机密钥改变时会拒绝连接。</p><div id="connectionError" role="alert"></div><div class="dialog-actions"><button type="button" class="button" id="disconnect">断开连接</button><button class="button primary" type="submit" id="submitConnection">连接设备 ↗</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body></html>

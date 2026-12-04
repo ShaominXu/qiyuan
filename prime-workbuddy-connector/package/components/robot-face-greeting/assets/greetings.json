@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "robot_name": "元仔",
+  "groups": {
+    "child": {
+      "openings": ["小朋友，{time_greeting}！", "小朋友你好呀！", "你好，小朋友！", "小朋友，很高兴见到你！"],
+      "welcomes": ["我是{robot_name}，欢迎你来。", "我是{robot_name}，很高兴认识你。", "欢迎来找{robot_name}聊天。", "{robot_name}在这里欢迎你。"],
+      "endings": ["想和我聊些什么呢？", "愿意和我打个招呼吗？", "希望你今天玩得开心！", "今天有什么有趣的事想分享吗？"]
+    },
+    "young": {
+      "openings": ["你好，朋友！", "{time_greeting}，欢迎你！", "嗨，很高兴见到你！", "你好，欢迎来这里！"],
+      "welcomes": ["我是{robot_name}，很高兴认识你。", "欢迎来和{robot_name}聊聊。", "我是{robot_name}，期待和你交流。", "{robot_name}来向你打个招呼。"],
+      "endings": ["今天想聊点什么？", "有什么有趣的话题想分享吗？", "希望你今天过得愉快！", "欢迎把你的想法告诉我。"]
+    },
+    "adult": {
+      "openings": ["您好，欢迎您！", "{time_greeting}，很高兴见到您！", "您好，欢迎您的到来！", "您好，很高兴与您见面！"],
+      "welcomes": ["我是{robot_name}，很高兴与您交流。", "{robot_name}在这里向您问好。", "我是{robot_name}，感谢您的到来。", "欢迎来和{robot_name}聊聊。"],
+      "endings": ["今天有什么想聊的话题吗？", "愿您今天一切顺利！", "您想了解些什么呢？", "欢迎与我分享您的想法。"]
+    },
+    "older": {
+      "openings": ["您好，{time_greeting}！", "您好，很高兴见到您！", "您好，欢迎您来！", "您好，向您问个好！"],
+      "welcomes": ["我是{robot_name}，欢迎您的到来。", "{robot_name}很高兴和您见面。", "我是{robot_name}，很高兴与您聊聊。", "欢迎来和{robot_name}说说话。"],
+      "endings": ["祝您今天愉快！", "有什么想和我聊的吗？", "愿您今天顺心如意！", "希望这次见面让您心情愉快。"]
+    },
+    "unknown": {
+      "openings": ["你好！", "{time_greeting}！", "欢迎你！", "很高兴见到你！"],
+      "welcomes": ["我是{robot_name}，欢迎你的到来。", "{robot_name}来向你问好。", "我是{robot_name}，很高兴和你见面。", "欢迎来和{robot_name}交流。"],
+      "endings": ["今天想聊些什么？", "希望你今天过得愉快！", "有什么想了解的吗？", "欢迎和我打个招呼。"]
+    },
+    "multiple": {
+      "openings": ["大家好！", "各位，{time_greeting}！", "欢迎大家！", "很高兴见到大家！"],
+      "welcomes": ["我是{robot_name}，欢迎你们的到来。", "{robot_name}来向大家问好。", "我是{robot_name}，很高兴和大家见面。", "欢迎大家来和{robot_name}聊天。"],
+      "endings": ["你们想聊些什么呢？", "祝大家今天过得愉快！", "有什么想一起了解的吗？", "欢迎和我打个招呼。"]
+    }
+  }
+}

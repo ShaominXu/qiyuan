@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewer-token" content="__SESSION_TOKEN__">
+  <title>机器人实时画面</title>
+  <style>
+    :root{font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#eaf0f7;background:#0b1019;color-scheme:dark}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:40px 28px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}
+    h1{font-size:28px;letter-spacing:1px;margin:0 0 10px;font-weight:600}.subtitle{color:#9cabbc;font-size:14px;margin:0}
+    .badge{display:flex;gap:9px;align-items:center;font-size:13px;white-space:nowrap;padding:10px 14px;background:#1b2536;border:1px solid #304056;border-radius:30px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#eab85b}.badge.live .dot{background:#55daa6;box-shadow:0 0 12px #55daa650}.badge.live{color:#73e0b4}.badge.error .dot{background:#f07878}
+    .viewer{position:relative;border:1px solid #29374b;background:#030509;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:300px;aspect-ratio:4/3;max-height:70vh}
+    #video{height:100%;width:100%;object-fit:contain;display:none}#video.rotated{transform:rotate(180deg)}
+    .overlay{position:absolute;inset:0;background:#080d16e8;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:30px;text-align:center}
+    .overlay[hidden]{display:none}.overlay strong{font-size:20px;font-weight:500}.overlay span{font-size:14px;color:#93a6bd;max-width:600px;overflow-wrap:anywhere}
+    .live-tag{position:absolute;top:17px;left:17px;padding:7px 10px;background:#041a13b8;backdrop-filter:blur(8px);border-radius:5px;color:#92f0c4;font-size:11px;font-weight:700;letter-spacing:1.2px;display:none}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+    .buttons{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;font-size:13px;cursor:pointer;color:#dce6f2;background:#1d293b;border:1px solid #35445b;border-radius:8px;padding:10px 16px}button:hover{background:#293b55}button:disabled{opacity:.4;cursor:default}button.primary{color:#061c13;background:#72ddb1;border-color:#72ddb1}button.primary:hover{background:#92ebc6}
+    .metrics{display:flex;gap:18px;color:#9cadc3;font-size:13px;font-variant-numeric:tabular-nums}.metrics b{color:#dce6f2;font-weight:500}
+    .details{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#788ba3;font-size:12px;margin-top:25px;padding-top:19px;border-top:1px solid #253145}.details span{line-height:1.9}
+    #notice{font-size:13px;color:#f0b18b;min-height:20px;margin:14px 0 0}
+    :fullscreen.viewer{max-height:none;border:0;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
+    @media(max-width:640px){main{padding:25px 16px}header{align-items:flex-start}h1{font-size:23px}.viewer{min-height:230px}.metrics{width:100%;gap:15px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>机器人实时画面</h1><p class="subtitle">启元机器人 · 头部摄像头</p></div>
+    <div id="badge" class="badge"><span class="dot"></span><span id="status">正在连接</span></div>
+  </header>
+  <section class="viewer" id="viewer" aria-label="机器人摄像头实时预览">
+    <img id="video" alt="机器人摄像头实时画面">
+    <div class="live-tag" id="liveTag">● LIVE</div>
+    <div id="overlay" class="overlay"><strong id="overlayTitle">正在连接摄像头</strong><span id="overlayDetail">首次获取画面可能需要几秒钟。</span></div>
+  </section>
+  <div class="toolbar">
+    <div class="buttons">
+      <button id="toggle" class="primary">暂停预览</button>
+      <button id="rotate">旋转 180°</button>
+      <button id="fullscreen">全屏</button>
+    </div>
+    <div class="metrics"><span>分辨率 <b id="resolution">—</b></span><span>帧率 <b id="fps">—</b></span><span>最新帧 <b id="age">—</b></span></div>
+  </div>
+  <p id="notice" role="status"></p>
+  <div class="details">
+    <span>设备 <b id="host">__ROBOT_HOST__</b><br>序列号 __ROBOT_SERIAL__</span>
+    <span>画面仅在本机预览<br>播放延迟取决于摄像头编码与局域网状态</span>
+    <button id="quit">关闭预览服务</button>
+  </div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

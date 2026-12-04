@@ -1,0 +1,75 @@
+{
+  "name": "prime-cli",
+  "version": "2.1.17",
+  "private": true,
+  "type": "module",
+  "main": "./index.mjs",
+  "types": "./index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "default": "./index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "description": "Command-line tools for Q1 and T1 robots",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bin/prime-cli.mjs",
+    "build": "npm pack",
+    "build:developer-docs": "node scripts/developer-docs-bundle.mjs",
+    "build:skill-developer": "node scripts/skill-developer-bundle.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=reports/npm-junit.xml tests/*.test.mjs"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "mqtt": "5.16.0"
+  },
+  "bin": {
+    "prime-cli": "./bin/prime-cli.mjs"
+  },
+  "files": [
+    "/*.mjs",
+    "/*.d.mts",
+    "/bin/*.mjs",
+    "/src/**/*.mjs",
+    "/runtime-policy.json",
+    "/examples/article.txt",
+    "/examples/q1_esr_stream_probe.py",
+    "/components/**/*.py",
+    "/components/robot-live-viewer/*.html",
+    "/components/robot-live-viewer/*.js",
+    "/components/robot-face-greeting/assets/greetings.json",
+    "/components/robot-face-greeting/assets/models/*",
+    "/components/*/README.md",
+    "/skills/**/*",
+    "/bootstrap/uv/LICENSE-*",
+    "/bootstrap/uv/macos-*/uv",
+    "/bootstrap/uv/windows-x64/uv.exe",
+    "/requirements/*.txt",
+    "/docs/工具清单.md",
+    "/docs/README.md",
+    "/docs/developer/**/*.md",
+    "/docs/user/**/*.md",
+    "/docs/images/*.svg",
+    "/docs/session-hardware-validation-2026-11-13.md",
+    "/docs/tool-preflight-audit-2026-11-13.md",
+    "/docs/t1-screen-diagnostics-2026-11-13.md",
+    "/docs/SDK说话伴随动作调研.md",
+    "/docs/固件兼容说明.md",
+    "/docs/Prime MCP 中文使用指南.md",
+    "/docs/链路与配置.md",
+    "/docs/验证记录.md",
+    "/docs/工具精简说明.md",
+    "/docs/WorkBuddy 连接启元 Q1 和 T1 新手指南.md",
+    "/docs/WorkBuddy 连接启元 Q1 和 T1 新手指南.html",
+    "/docs/images/workbuddy-q1-install.png",
+    "/docs/persistent-session-design.md",
+    "/docs/audio-capture.md",
+    "/docs/cli-session-architecture.svg",
+    "/docs/cli-architecture.svg"
+  ]
+}

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1440" viewBox="0 0 1800 1440" role="img" aria-labelledby="title desc">
+<title id="title">Prime CLI architecture — Q1 and T1</title>
+<desc id="desc">Architecture of prime-cli 2.1.9. A user or WorkBuddy invokes the Node.js command dispatcher. Settings select a Q1 or T1 registry. Zod validates tool arguments, shared modules orchestrate speech, media and batches, and model-specific handlers control motion. Node RPC and MQTT clients use a JSON-lines bridge to a Python SSH worker. Python components also use the authenticated SSH layer, with local services for persistent media. Robot endpoints include RPC on 50091, MQTT on 1883, RTSP on 2554, an optional audio bridge on 6001, and ROS helpers executed over SSH. Setup prepares Python with bundled uv and stores settings; authentication uses macOS Keychain or Windows DPAPI. Solid arrows show calls or data channels, dashed arrows show configuration dependencies. Connections are aggregated rather than an exhaustive import graph.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#51677f"/></marker>
+  <marker id="teal-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4.5 L0 9 Z" fill="#087f8c"/></marker>
+  <marker id="config-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#9a7e51"/></marker>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; fill: #172c43; }
+    .title { font-size: 42px; font-weight: 720; letter-spacing: -1.1px; }
+    .subtitle { font-size: 20px; fill: #51677f; }
+    .section { font-size: 15px; font-weight: 700; letter-spacing: 1.8px; }
+    .heading { font-size: 22px; font-weight: 650; }
+    .small-heading { font-size: 19px; font-weight: 650; }
+    .body { font-size: 17px; fill: #425970; }
+    .code { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: 15px; fill: #51677f; }
+    .tiny { font-size: 15px; fill: #51677f; }
+    .edge { fill: none; stroke: #51677f; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .channel { fill: none; stroke: #087f8c; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+    .config { fill: none; stroke: #9a7e51; stroke-width: 1.8; stroke-dasharray: 6 6; stroke-linejoin: round; }
+  </style>
+</defs>
+<rect width="1800" height="1440" fill="#ffffff"/>
+<rect x="0" y="0" width="1800" height="8" fill="#087f8c"/>
+
+<text x="48" y="76" class="title">Prime CLI architecture</text>
+<text x="48" y="112" class="subtitle">Q1 / T1 command dispatch, local components and robot communication</text>
+<rect x="1510" y="44" width="242" height="40" rx="20" fill="#e9f5f6" stroke="#c8e6e9" stroke-width="1.3"/>
+<text x="1631" y="70" class="tiny" fill="#087f8c" text-anchor="middle" style="fill:#087f8c">prime-cli 2.1.9  ·  Node 22+</text>
+<rect x="32" y="178" width="1240" height="1142" rx="22" fill="#f6f8fc" stroke="#dce3ed" stroke-width="1.3"/>
+<rect x="1312" y="178" width="456" height="1142" rx="22" fill="#f1f8f7" stroke="#cce2df" stroke-width="1.3"/>
+<text x="60" y="212" class="section" fill="#51677f" style="fill:#51677f">LOCAL COMPUTER</text>
+<text x="1340" y="220" class="section" fill="#087f8c" style="fill:#087f8c">Q1 / T1 ROBOT</text>
+<text x="1340" y="253" class="body">Authenticated SSH boundary</text>
+<rect x="460" y="230" width="770" height="64" rx="14" fill="#172c43" stroke="#172c43" stroke-width="1.3"/>
+<text x="480" y="264" class="heading" style="fill:#ffffff">User terminal / WorkBuddy agent</text>
+<text x="480" y="278" class="code" style="fill:#c5d7e8">prime-cli COMMAND  [--model q1|t1]  [--args JSON]</text>
+<path d="M845 294 V334" class="edge" marker-end="url(#arrow)"/>
+<rect x="460" y="334" width="770" height="124" rx="14" fill="#ffffff" stroke="#9eb5d0" stroke-width="1.3"/>
+<text x="480" y="368" class="heading">CLI entry point &amp; dispatcher</text>
+<text x="480" y="392" class="code">bin/prime-cli.mjs</text>
+<text x="480" y="417" class="body">Parse arguments → select settings + model → resolve tool aliases</text>
+<text x="480" y="441" class="body">Zod schema validation → handler + deadline → JSON receipt / exit code</text>
+<path d="M845 458 V518" class="edge" marker-end="url(#arrow)"/>
+<text x="865" y="491" class="tiny">dynamic model import</text>
+<rect x="60" y="334" width="330" height="292" rx="14" fill="#fffaf0" stroke="#e0cda9" stroke-width="1.3"/>
+<text x="80" y="368" class="heading">Setup &amp; onboarding</text>
+<text x="80" y="400" class="code">setup · auth · set · install-skill</text>
+<text x="80" y="437" class="code">setup.mjs / authenticate.mjs</text>
+<text x="80" y="463" class="code">src/cli/prompt-setup.mjs</text>
+<text x="80" y="489" class="code">src/install/skill-install.mjs</text>
+<text x="80" y="528" class="body">Save device settings; prepare Python.</text>
+<text x="80" y="555" class="body">Authenticate SSH and pin host key.</text>
+<text x="80" y="582" class="body">Install WorkBuddy skills on demand.</text>
+<text x="80" y="608" class="body">set stores the default model locally.</text>
+<path d="M460 374 H390" class="edge" marker-end="url(#arrow)"/>
+<text x="415" y="360" class="tiny" text-anchor="middle">admin</text>
+<rect x="60" y="678" width="330" height="224" rx="14" fill="#fffaf0" stroke="#e0cda9" stroke-width="1.3"/>
+<text x="80" y="712" class="heading">Settings &amp; device state</text>
+<text x="80" y="742" class="code">~/.prime-cli/</text>
+<text x="80" y="768" class="code">model.json · config.json · t1.json</text>
+<text x="80" y="802" class="body">--settings / env / legacy fallback</text>
+<text x="80" y="829" class="body">Device state: motion locks + jobs</text>
+<text x="80" y="856" class="body">SSH profile + known host metadata</text>
+<text x="80" y="883" class="body">Secrets: macOS Keychain / DPAPI</text>
+<path d="M225 626 V678" class="config" marker-end="url(#config-arrow)"/>
+<path d="M390 709 H420 V424 H460" class="config" marker-end="url(#config-arrow)"/>
+<text x="415" y="655" class="tiny" text-anchor="middle">read</text>
+<rect x="60" y="958" width="330" height="174" rx="14" fill="#fffaf0" stroke="#e0cda9" stroke-width="1.3"/>
+<text x="80" y="992" class="heading">Managed Python runtime</text>
+<text x="80" y="1022" class="code">src/install/prepare-runtime.mjs</text>
+<text x="80" y="1053" class="body">Bundled uv → Python 3.12.14</text>
+<text x="80" y="1081" class="code">runtime-policy.json</text>
+<text x="80" y="1106" class="code">requirements/*.txt</text>
+<path d="M60 490 H46 V1045 H60" class="config" marker-end="url(#config-arrow)"/>
+<path d="M225 1132 V1242 H460" class="config" marker-end="url(#config-arrow)"/>
+<text x="242" y="1227" class="tiny">Python + auth settings</text>
+<rect x="440" y="518" width="810" height="376" rx="18" fill="#edf2f9" stroke="#cbd7e7" stroke-width="1.3"/>
+<text x="460" y="551" class="section" fill="#4f6f97" style="fill:#4f6f97">TOOL REGISTRIES &amp; HANDLERS</text>
+<rect x="460" y="570" width="365" height="144" rx="14" fill="#ffffff" stroke="#b9cce1" stroke-width="1.3"/>
+<text x="480" y="604" class="heading">Q1 registry</text>
+<text x="480" y="628" class="code">src/q1/tools.mjs</text>
+<text x="480" y="655" class="body">Native actions, turns and short moves</text>
+<text x="480" y="679" class="body">Control handlers → q1_native.py</text>
+<text x="480" y="701" class="body">Robot / network state + speech + media</text>
+<rect x="865" y="570" width="365" height="144" rx="14" fill="#ffffff" stroke="#b9cce1" stroke-width="1.3"/>
+<text x="885" y="604" class="heading">T1 registry</text>
+<text x="885" y="628" class="code">src/t1/tools.mjs</text>
+<text x="885" y="655" class="body">Posture, transform, dance and sequences</text>
+<text x="885" y="679" class="body">Native move + MQTT velocity control</text>
+<text x="885" y="701" class="body">Head / camera + speech + media</text>
+<path d="M642 714 V737 H845 V754" class="edge"/>
+<path d="M1047 714 V737 H845 V754" class="edge" marker-end="url(#arrow)"/>
+<rect x="460" y="754" width="770" height="120" rx="14" fill="#ffffff" stroke="#b9cce1" stroke-width="1.3"/>
+<text x="480" y="782" class="small-heading">Shared feature orchestration</text>
+<path d="M724 799 V858 M980 799 V858" stroke="#e0e6ee" stroke-width="1"/>
+<text x="480" y="812" class="body">Speech &amp; question / answer</text>
+<text x="480" y="838" class="code">article · ask-question</text>
+<text x="480" y="859" class="code">speech-gestures · ASR</text>
+<text x="744" y="812" class="body">Batch planning</text>
+<text x="744" y="838" class="code">batch.mjs</text>
+<text x="744" y="859" class="tiny">Validate resources; order calls</text>
+<text x="1000" y="812" class="body">Media &amp; camera</text>
+<text x="1000" y="838" class="code">media-tools.mjs</text>
+<text x="1000" y="859" class="code">control/robot-camera.mjs</text>
+<path d="M845 894 V931 H578 V966" class="edge" marker-end="url(#arrow)"/>
+<path d="M845 931 V966" class="edge" marker-end="url(#arrow)"/>
+<path d="M845 931 H1112 V966" class="edge" marker-end="url(#arrow)"/>
+<text x="460" y="919" class="tiny">Runtime adapters</text>
+<rect x="460" y="966" width="236" height="160" rx="14" fill="#ffffff" stroke="#b9cce1" stroke-width="1.3"/>
+<text x="480" y="1000" class="small-heading">RPC / MQTT clients</text>
+<text x="480" y="1028" class="code">q1/robot-rpc.mjs</text>
+<text x="480" y="1053" class="code">t1/control/</text>
+<text x="480" y="1074" class="code">robot-velocity.mjs</text>
+<text x="480" y="1105" class="tiny">HTTP RPC · MQTT packets</text>
+<rect x="727" y="966" width="236" height="160" rx="14" fill="#ffffff" stroke="#b9cce1" stroke-width="1.3"/>
+<text x="747" y="1000" class="small-heading">SSH worker bridge</text>
+<text x="747" y="1028" class="code">q1/ssh-transport.mjs</text>
+<text x="747" y="1062" class="body">Spawn + JSONL requests</text>
+<text x="747" y="1088" class="body">Local TCP endpoints</text>
+<text x="747" y="1112" class="tiny">Closed after tool execution</text>
+<rect x="994" y="966" width="236" height="160" rx="14" fill="#ffffff" stroke="#b9cce1" stroke-width="1.3"/>
+<text x="1014" y="1000" class="small-heading">Python components</text>
+<text x="1014" y="1028" class="body">Native motion · ASR</text>
+<text x="1014" y="1052" class="body">Video · audio · screen</text>
+<text x="1014" y="1076" class="body">Greeting · virtual camera</text>
+<text x="1014" y="1108" class="tiny">Persistent local media services</text>
+<path d="M696 1046 H727" class="edge" marker-end="url(#arrow)"/>
+<path d="M845 1126 V1162 H710 V1190" class="edge" marker-end="url(#arrow)"/>
+<path d="M1112 1126 V1190" class="edge" marker-end="url(#arrow)"/>
+<text x="735" y="1150" class="tiny">JSONL / worker process</text>
+<text x="1011" y="1150" class="tiny">Python module calls</text>
+<rect x="460" y="1190" width="770" height="106" rx="14" fill="#e3f3f3" stroke="#7ebec2" stroke-width="1.3"/>
+<text x="480" y="1224" class="heading">Authenticated Python SSH layer</text>
+<text x="480" y="1250" class="code">components/ssh_transport.py + components/credentials.py</text>
+<text x="480" y="1276" class="body">Paramiko · pinned host key · model + SN checks · TCP tunnels / exec / SFTP</text>
+<rect x="1360" y="306" width="380" height="150" rx="14" fill="#ffffff" stroke="#c5dedb" stroke-width="1.3"/>
+<text x="1380" y="340" class="heading">On-device execution</text>
+<text x="1380" y="371" class="body">Robot services remain on loopback.</text>
+<text x="1380" y="398" class="body">Remote helpers run through SSH exec.</text>
+<text x="1380" y="425" class="body">Q1 ESR is reused between questions.</text>
+<rect x="1360" y="520" width="380" height="126" rx="14" fill="#ffffff" stroke="#b3d6d2" stroke-width="1.3"/>
+<text x="1380" y="554" class="heading">Robot RPC  ·  :50091</text>
+<text x="1380" y="582" class="code">ProductionTesterSrv/Call</text>
+<text x="1380" y="611" class="body">Identity, state, TTS and native motion</text>
+<text x="1380" y="633" class="tiny">AimDK service requests / receipts</text>
+<rect x="1360" y="688" width="380" height="126" rx="14" fill="#ffffff" stroke="#b3d6d2" stroke-width="1.3"/>
+<text x="1380" y="722" class="heading">MQTT broker  ·  :1883</text>
+<text x="1380" y="750" class="body">AimRT locomotion velocity channel</text>
+<text x="1380" y="779" class="body">T1 streaming velocity packets</text>
+<text x="1380" y="801" class="tiny">Control-source registration uses RPC</text>
+<rect x="1360" y="856" width="380" height="126" rx="14" fill="#ffffff" stroke="#b3d6d2" stroke-width="1.3"/>
+<text x="1380" y="890" class="heading">ROS 2 / native helpers</text>
+<text x="1380" y="918" class="body">T1 transform + head servo helpers</text>
+<text x="1380" y="943" class="code">Native ASR: /aima/agent/asr_result</text>
+<text x="1380" y="969" class="code">Q1 ESR: /prime/asr/result</text>
+<rect x="1360" y="1024" width="380" height="126" rx="14" fill="#ffffff" stroke="#b3d6d2" stroke-width="1.3"/>
+<text x="1380" y="1058" class="heading">Robot media endpoints</text>
+<text x="1380" y="1086" class="body">RTSP :2554 → local video viewer</text>
+<text x="1380" y="1112" class="body">Optional PCM audio bridge :6001</text>
+<text x="1380" y="1137" class="body">Screen upload + remote display APIs</text>
+<rect x="1360" y="1190" width="380" height="106" rx="14" fill="#dff0ee" stroke="#7eb9b1" stroke-width="1.3"/>
+<text x="1380" y="1224" class="heading">SSH connection</text>
+<text x="1380" y="1253" class="tiny">Robot SSH port: configured (default 22)</text>
+<text x="1380" y="1277" class="body">TCP forwarding · remote exec · SFTP</text>
+<path d="M1230 1242 H1360" class="channel" marker-end="url(#teal-arrow)" marker-start="url(#teal-arrow)"/>
+<text x="1295" y="1226" class="tiny" fill="#087f8c" text-anchor="middle" style="fill:#087f8c">SSH</text>
+<path d="M1550 1190 V1170 H1336 V583" class="channel"/>
+<path d="M1336 583 H1360" class="channel" marker-end="url(#teal-arrow)"/>
+<circle cx="1336" cy="583" r="3.5" fill="#087f8c"/>
+<path d="M1336 751 H1360" class="channel" marker-end="url(#teal-arrow)"/>
+<circle cx="1336" cy="751" r="3.5" fill="#087f8c"/>
+<path d="M1336 919 H1360" class="channel" marker-end="url(#teal-arrow)"/>
+<circle cx="1336" cy="919" r="3.5" fill="#087f8c"/>
+<path d="M1336 1087 H1360" class="channel" marker-end="url(#teal-arrow)"/>
+<circle cx="1336" cy="1087" r="3.5" fill="#087f8c"/>
+<path d="M60 1353 H104" class="edge" marker-end="url(#arrow)"/>
+<text x="116" y="1359" class="tiny">Calls / data channels</text>
+<path d="M330 1353 H374" class="config" marker-end="url(#config-arrow)"/>
+<text x="386" y="1359" class="tiny">Config / runtime dependencies</text>
+<path d="M692 1353 H738" class="channel" marker-end="url(#teal-arrow)" marker-start="url(#teal-arrow)"/>
+<text x="750" y="1359" class="tiny">SSH tunnel / session</text>
+<text x="60" y="1402" class="body">JSON receipts; listen-voice streams JSONL. Media services can outlive the command.</text>
+<text x="1740" y="1402" class="tiny" text-anchor="end">Source: current repository · aggregated component view</text>
+</svg>

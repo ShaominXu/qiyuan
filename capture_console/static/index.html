@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>定点拍摄控制台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◎</span>
+      <div>
+        <h1>定点拍摄控制台</h1>
+        <p class="sub">fixed_point_capture · 拍照 + 回看</p>
+      </div>
+    </div>
+    <div class="conn">
+      <span id="statusDot" class="dot"></span>
+      <div>
+        <div id="connectionStatus" class="conn-status">连接中…</div>
+        <div id="connectionDetail" class="conn-detail">—</div>
+      </div>
+      <button id="connectButton" class="btn btn-ghost">重新连接</button>
+    </div>
+  </header>
+
+  <div id="notice" class="notice" hidden></div>
+
+  <main class="layout">
+    <section class="panel camera-panel">
+      <div class="panel-head">
+        <h2>实时画面</h2>
+        <div class="camera-switch">
+          <label class="switch">
+            <input id="cameraEnable" type="checkbox">
+            <span class="slider"></span>
+          </label>
+          <span id="cameraSwitchLabel">相机连接：关</span>
+        </div>
+      </div>
+      <div class="camera-grid">
+        <div class="camera-cell" data-camera="head_stereo_left">
+          <div class="camera-cell-head">
+            <span>左目</span>
+            <button class="btn btn-mini rotate-btn" data-camera="head_stereo_left">旋转</button>
+          </div>
+          <div class="camera-frame">
+            <img class="camera-img" data-camera="head_stereo_left" alt="左目" hidden>
+            <div class="camera-overlay">
+              <div class="camera-message" data-camera="head_stereo_left">相机连接未开启</div>
+            </div>
+          </div>
+        </div>
+        <div class="camera-cell" data-camera="head_stereo_right">
+          <div class="camera-cell-head">
+            <span>右目</span>
+            <button class="btn btn-mini rotate-btn" data-camera="head_stereo_right">旋转</button>
+          </div>
+          <div class="camera-frame">
+            <img class="camera-img" data-camera="head_stereo_right" alt="右目" hidden>
+            <div class="camera-overlay">
+              <div class="camera-message" data-camera="head_stereo_right">相机连接未开启</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="camera-controls">
+        <button id="cameraPause" class="btn" disabled>暂停</button>
+        <span id="cameraTime" class="camera-time"></span>
+      </div>
+    </section>
+
+    <section class="panel capture-panel">
+      <div class="panel-head">
+        <h2>拍照</h2>
+        <span id="captureStatus" class="badge">空闲</span>
+      </div>
+
+      <div class="form-grid">
+        <label>张数
+          <input id="count" type="number" min="1" max="50" value="1">
+        </label>
+        <label>间隔（秒）
+          <input id="interval" type="number" min="1" step="1" value="10">
+        </label>
+        <label>语音等待（秒）
+          <input id="voiceTimeout" type="number" min="1" step="1" value="30">
+        </label>
+        <label>摄像头
+          <select id="captureCamera">
+            <option value="head_stereo_left">左目</option>
+            <option value="head_stereo_right">右目</option>
+          </select>
+        </label>
+        <label>标签
+          <input id="tag" type="text" maxlength="40" placeholder="如：阳台日落">
+        </label>
+      </div>
+
+      <div class="toggles">
+        <label class="check"><input id="voice" type="checkbox"> 语音模式（说「拍三张」等）</label>
+        <label class="check"><input id="flash" type="checkbox"> 快门闪光</label>
+        <label class="check"><input id="emotion" type="checkbox"> 表情反馈</label>
+        <label class="check"><input id="tts" type="checkbox"> 语音播报</label>
+      </div>
+
+      <div class="capture-actions">
+        <button id="captureButton" class="btn btn-primary btn-lg">拍照</button>
+        <button id="stopButton" class="btn btn-danger" disabled>停止</button>
+        <span id="captureMessage" class="capture-message"></span>
+      </div>
+
+      <div class="panel-head log-head"><h2>拍摄日志</h2></div>
+      <pre id="captureLog" class="log"></pre>
+    </section>
+
+    <section class="panel gallery-panel">
+      <div class="panel-head">
+        <h2>已拍照片</h2>
+        <button id="refreshButton" class="btn btn-ghost">刷新</button>
+      </div>
+      <div id="sessions" class="sessions"></div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightboxTitle"></span>
+        <button id="lightboxClose" class="btn">关闭</button>
+      </div>
+      <img id="lightboxImage" alt="照片">
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

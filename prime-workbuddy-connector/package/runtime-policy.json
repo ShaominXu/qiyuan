@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "uv_version": "0.13.6",
+  "python_version": "3.12.14",
+  "platforms": {
+    "macos-arm64": {
+      "uv_path": "bootstrap/uv/macos-arm64/uv",
+      "uv_sha256": "3996850e6d85e60b0142b40af4bd984822d65f736b52209921c47312450685cb",
+      "source_url": "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-aarch64-apple-darwin.tar.gz",
+      "archive_sha256": "60fbd5c8a1ed681845eea28d9d622fcde03c51e91a43465b64a1e17db1ed3472"
+    },
+    "macos-x64": {
+      "uv_path": "bootstrap/uv/macos-x64/uv",
+      "uv_sha256": "a94795fa09796e20b220c237410465fb40a334657816d58cf7c4f4df4bc8239e",
+      "source_url": "https://github.com/astral-sh/uv/releases/download/0.13.6/uv-x86_64-apple-darwin.tar.gz",
+      "archive_sha256": "63ba17fdda55ad1a230d4b37fc6017ffa10c23688c83818bd3bfdf914c652a02"
+    },
+    "windows-x64": {
+      "uv_path": "bootstrap/uv/windows-x64/uv.exe",
+      "uv_sha256": "81ea623608f8c17720c62efd0a380a8ead380c4d365ba6968e9d279a2319c674",
+      "source_url": "https://releases.astral.sh/github/uv/releases/download/0.13.6/uv-x86_64-pc-windows-msvc.zip",
+      "archive_sha256": "a2a8820d5eea32f08ef467ef3b7f66883a9b076d5737a2fc2fbb5f458d1bb50f"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+YuNet face detection model
+Project: https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+License: MIT; the original notice is included in face.LICENSE.
+
+Age estimation model (no gender model is included)
+Copyright 2015, Gil Levi and Tal Hassner.
+Project: https://github.com/GilLevi/AgeGenderDeepLearning
+Reference: Gil Levi and Tal Hassner, Age and Gender Classification Using
+Convolutional Neural Networks, IEEE AMFG workshop at CVPR, Boston, June 2015.
+The upstream README provides an as-is notice and asks for attribution when
+using its models or code. No separate standard open-source license file is
+listed in that repository. This bundle does not assign a new license to the
+original weights, network definition, or mean file.
+
+Download URLs, byte counts, and SHA-256 checksums are in sources.json.

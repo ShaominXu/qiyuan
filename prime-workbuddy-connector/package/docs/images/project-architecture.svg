@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Prime CLI 当前项目架构</title><desc id="desc">CLI 与 Node 公共 API 共用注册和校验，经本机 Session Service 的 SSH 连接访问机器人；媒体组件共享通道，ROS Agent 按需初始化。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#53657d"/></marker></defs>
+<style>
+text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17283e; }
+.title { font-size: 30px; font-weight: 700; }
+.subtitle { font-size: 16px; fill: #52677e; }
+.label { font-size: 19px; font-weight: 650; }
+.body { font-size: 16px; }
+.small { font-size: 14px; fill: #52677e; }
+.tag { font-size: 14px; font-weight: 650; fill: #2860a2; }
+.line { fill: none; stroke: #53657d; stroke-width: 2; marker-end: url(#arrow); }
+</style><rect width="1200" height="900" rx="20" fill="#f6f8fc"/>
+<text x="40" y="52" class="title" text-anchor="start">Prime CLI · 当前项目架构</text>
+<text x="40" y="82" class="subtitle" text-anchor="start">2.1.17  /  Q1 36 项 · T1 44 项  /  两种入口，共用工具与 SSH 会话</text>
+<rect x="40" y="116" width="540" height="106" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="62" y="150" class="label" text-anchor="start">CLI · WorkBuddy 等 agent</text>
+<text x="62" y="179" class="body" text-anchor="start">bin/prime-cli.mjs · 参数解析 / 配置选择 / JSON 回执</text>
+<rect x="620" y="116" width="540" height="106" rx="14" fill="#eef5ff" stroke="#bed3ef"/>
+<text x="642" y="150" class="label" text-anchor="start">Node.js 应用 · 函数 API</text>
+<text x="642" y="179" class="body" text-anchor="start">index.mjs → src/api/ · 每个客户端独立 Worker</text>
+<path d="M 310 222 V 252" class="line"/>
+<path d="M 890 222 V 252" class="line"/>
+<rect x="40" y="254" width="1120" height="112" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="288" class="label" text-anchor="start">统一工具层 · src/tools.mjs</text>
+<text x="62" y="317" class="body" text-anchor="start">按型号加载 Q1 / T1 registry → 规范名称与兼容别名 → qiyuan_batch</text>
+<text x="62" y="342" class="body" text-anchor="start">Zod 严格参数校验 / 默认值 / 资源冲突检查 / 共用 handler</text>
+<path d="M 310 366 V 402" class="line"/>
+<path d="M 890 366 V 402" class="line"/>
+<rect x="40" y="404" width="540" height="104" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="438" class="label" text-anchor="start">Node / Python 适配器</text>
+<text x="62" y="467" class="body" text-anchor="start">src/q1/、src/t1/ · RPC / 原生 / 语音 / MQTT</text>
+<rect x="620" y="404" width="540" height="104" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="642" y="438" class="label" text-anchor="start">本机媒体组件 · components/</text>
+<text x="642" y="467" class="body" text-anchor="start">视频 Broker / 音频 / 屏幕 / 问候 / 虚拟摄像头</text>
+<path d="M 310 508 V 542" class="line"/>
+<path d="M 890 508 V 542" class="line"/>
+<rect x="40" y="544" width="1120" height="110" rx="14" fill="#eaf7f2" stroke="#acd9c9"/>
+<text x="62" y="578" class="label" text-anchor="start">本机 Python Session Service · 共享 SSH 所有者</text>
+<text x="62" y="607" class="body" text-anchor="start">session_service.py · Paramiko transport / token / 通道租约 / SQLite 请求账本</text>
+<text x="62" y="632" class="body" text-anchor="start">按配置隔离，自动发现与复用；CLI 退出后保留；有活跃任务时停止返回 busy</text>
+<path d="M 600 654 V 708" class="line"/>
+<text x="616" y="686" class="small" text-anchor="start">认证 SSH · RPC / ROS relay / MQTT / RTSP 通道</text>
+<path d="M 40 698 H 1160" fill="none" stroke="#bed0dc" stroke-dasharray="6 6"/>
+<text x="40" y="730" class="tag" text-anchor="start">机器人侧 · Q1 / T1</text>
+<rect x="40" y="750" width="540" height="100" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="62" y="784" class="label" text-anchor="start">原厂接口与资源</text>
+<text x="62" y="813" class="body" text-anchor="start">RPC / 动作仲裁 / RTSP / 音频 / 屏幕</text>
+<rect x="620" y="750" width="540" height="100" rx="14" fill="#fff" stroke="#d4dfeb"/>
+<text x="642" y="784" class="label" text-anchor="start">按需启动的 ROS Agent / Q1 ESR</text>
+<text x="642" y="813" class="body" text-anchor="start">复用 ROS context、client、ASR 订阅与 ESR 服务</text>
+<path d="M 600 710 V 737 H 310 V 750" class="line"/>
+<path d="M 600 737 H 890 V 750" class="line"/>
+<text x="40" y="882" class="small" text-anchor="start">边界：T1 MQTT 流仍由单次 Node 调用管理；持续媒体任务仍在本机组件；未知回执不自动重发。</text>
+</svg>
